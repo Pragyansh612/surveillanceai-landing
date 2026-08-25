@@ -1,0 +1,263 @@
+.section {
+  background: var(--ink);
+  color: var(--text-dark-1);
+  padding: 100px 0 110px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 150px 0 160px;
+  }
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+@media (min-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 72px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+}
+
+.h2 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.lede {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted-dark-2);
+  max-width: 54ch;
+}
+
+@media (min-width: 768px) {
+  .lede {
+    font-size: 18px;
+    padding-top: 12px;
+  }
+}
+
+.chain {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-dark);
+  border: 1px solid var(--border-dark);
+}
+
+@media (min-width: 700px) {
+  .chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .chain {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.chainCell {
+  background: var(--dark-2);
+  padding: 22px 18px 26px;
+}
+
+.chainTime {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted-dark-1);
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.chainDot {
+  width: 9px;
+  height: 9px;
+  margin-bottom: 18px;
+}
+
+.chainTitle {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.chainSub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-dark-2);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--border-dark);
+  border: 1px solid var(--border-dark);
+  border-top: none;
+}
+
+@media (min-width: 900px) {
+  .detail {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.trailPanel {
+  background: var(--dark-2);
+  padding: 26px 20px;
+}
+
+@media (min-width: 768px) {
+  .trailPanel {
+    padding: 34px 32px;
+  }
+}
+
+.trailTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.trailLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted-dark-1);
+}
+
+.trailBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  background: var(--orange);
+  color: #fff;
+  padding: 3px 8px;
+}
+
+.trailRow {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-dark);
+  font-size: 13px;
+}
+
+@media (min-width: 560px) {
+  .trailRow {
+    grid-template-columns: 92px minmax(0, 1fr) 128px;
+    gap: 20px;
+    font-size: 13.5px;
+  }
+}
+
+.trailTime {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark-1);
+}
+
+.trailEvent {
+  color: var(--text-dark-2);
+}
+
+.trailStatus {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-align: right;
+  grid-column: 1 / -1;
+  padding-left: 84px;
+}
+
+@media (min-width: 560px) {
+  .trailStatus {
+    grid-column: auto;
+    padding-left: 0;
+  }
+}
+
+.assignPanel {
+  background: var(--dark-1);
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .assignPanel {
+    padding: 34px 32px;
+    gap: 32px;
+  }
+}
+
+.assignLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted-dark-1);
+  margin-bottom: 22px;
+}
+
+.assignName {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+@media (min-width: 768px) {
+  .assignName {
+    font-size: 22px;
+  }
+}
+
+.assignRole {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark-2);
+  letter-spacing: 0.06em;
+}
+
+.metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.metaK {
+  color: var(--muted-dark-1);
+}
+
+.metaV {
+  color: var(--text-dark-2);
+}

@@ -1,0 +1,65 @@
+.footer {
+  border-top: 1px solid var(--border-dark);
+  background: var(--ink);
+  color: var(--text-dark-1);
+}
+
+.bar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 34px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .bar {
+    padding: 34px 40px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandDot {
+  width: 10px;
+  height: 10px;
+  background: var(--orange);
+}
+
+.brandName {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-1);
+  flex-wrap: wrap;
+}
+
+.links a {
+  color: var(--muted-dark-1);
+}
+
+.links a:hover {
+  color: var(--text-dark-1);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-light-2);
+  letter-spacing: 0.08em;
+}
