@@ -1,0 +1,120 @@
+.card {
+  border: 1px solid var(--border-light);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 22px 24px 16px;
+}
+
+.icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.summary {
+  margin: 0 24px 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-light-2);
+  max-width: 60ch;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border-light);
+}
+
+@media (min-width: 820px) {
+  .body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.capabilities {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 820px) {
+  .capabilities {
+    border-right: 1px solid var(--border-light);
+  }
+}
+
+.cap {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.capMark {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--orange);
+}
+
+.scenario {
+  padding: 20px 24px;
+  background: var(--dark-1);
+  color: var(--text-dark-2);
+}
+
+.scenarioFeed {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  margin: -20px -24px 18px;
+}
+
+.scenarioFeedTop {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-2);
+  z-index: 2;
+}
+
+.scenarioFeedBox {
+  position: absolute;
+  left: 40%;
+  top: 32%;
+  width: 12%;
+  min-width: 34px;
+  height: 42%;
+  border: 1.5px solid var(--orange);
+}
+
+.scenarioLabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted-dark-1);
+  margin-bottom: 10px;
+}
+
+.scenarioText {
+  font-size: 14px;
+  line-height: 1.65;
+}

@@ -1,0 +1,33 @@
+.section {
+  background: var(--bg);
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 76px 0 80px;
+  }
+}
+
+.kicker {
+  margin-bottom: 20px;
+}
+
+.h1 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 5.6vw, 74px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-light-2);
+  max-width: 56ch;
+}

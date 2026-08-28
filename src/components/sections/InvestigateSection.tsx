@@ -1,6 +1,7 @@
 "use client";
 
 import { CameraFeed } from "@/components/ui/CameraFeed";
+import { Reveal } from "@/components/ui/Reveal";
 import { TypeLine } from "@/components/ui/TypeLine";
 import { INV_STEPS, RESULT_COUNT_LABEL, RESULTS, SEARCH_QUERY } from "@/lib/data";
 import styles from "./InvestigateSection.module.css";
@@ -9,7 +10,7 @@ export function InvestigateSection() {
   return (
     <section id="investigate" className={styles.section}>
       <div className="wrap">
-        <div className={styles.intro}>
+        <Reveal className={styles.intro}>
           <div className="kickerDark" style={{ marginBottom: 24 }}>
             07 — INVESTIGATE
           </div>
@@ -19,7 +20,7 @@ export function InvestigateSection() {
             camera, timestamp, track and confidence — and everything you attach to an
             investigation is hashed.
           </p>
-        </div>
+        </Reveal>
 
         <div className={styles.panel}>
           <div className={styles.searchBar}>
@@ -32,8 +33,8 @@ export function InvestigateSection() {
           <div className={styles.body}>
             <div className={styles.resultsPanel}>
               <div className={styles.resultCount}>{RESULT_COUNT_LABEL}</div>
-              {RESULTS.map((r) => (
-                <div key={r.title} className={styles.resultRow}>
+              {RESULTS.map((r, i) => (
+                <Reveal key={r.title} delay={i * 70} className={styles.resultRow}>
                   <CameraFeed className={styles.resultThumb} tight label={null}>
                     <div className={styles.resultThumbBox} />
                   </CameraFeed>
@@ -42,7 +43,7 @@ export function InvestigateSection() {
                     <div className={styles.resultMeta}>{r.meta}</div>
                   </div>
                   <div className={styles.resultConf}>{r.conf}</div>
-                </div>
+                </Reveal>
               ))}
             </div>
             <div className={styles.invPanel}>

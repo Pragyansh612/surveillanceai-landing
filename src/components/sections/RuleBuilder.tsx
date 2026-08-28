@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { TypeLine } from "@/components/ui/TypeLine";
 import { PRESETS } from "@/lib/data";
 import styles from "./RuleBuilder.module.css";
@@ -20,7 +21,7 @@ export function RuleBuilder() {
   return (
     <section className={styles.section}>
       <div className="wrap">
-        <div className={styles.intro}>
+        <Reveal className={styles.intro}>
           <div className="kicker" style={{ marginBottom: 24 }}>
             03 — DECIDE
           </div>
@@ -34,7 +35,7 @@ export function RuleBuilder() {
             rule — condition, zone, duration, severity, action — that you can review before
             it goes live.
           </p>
-        </div>
+        </Reveal>
 
         <div className={styles.grid}>
           <div className={styles.left}>

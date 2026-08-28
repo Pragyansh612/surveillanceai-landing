@@ -1,0 +1,75 @@
+.panel {
+  border: 1px solid var(--border-dark);
+  background: var(--ink);
+  color: var(--text-dark-2);
+  max-width: 640px;
+  margin-top: 32px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-dark);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted-dark-1);
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+}
+
+.rows {
+  padding: 6px 0;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@media (min-width: 520px) {
+  .row {
+    grid-template-columns: 62px 160px minmax(0, 1fr);
+  }
+}
+
+.clock {
+  color: var(--muted-dark-1);
+}
+
+.actor {
+  color: var(--muted-dark-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action {
+  color: var(--text-dark-2);
+}
+
+.actionHot {
+  color: var(--orange);
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

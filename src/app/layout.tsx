@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Footer } from "@/components/sections/Footer";
+import { Nav } from "@/components/sections/Nav";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -25,7 +27,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <div style={{ width: "100%", overflowX: "clip", background: "var(--bg)" }}>
+          <Nav />
+          {children}
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

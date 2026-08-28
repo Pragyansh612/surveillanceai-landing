@@ -8,6 +8,8 @@ export function CameraFeed({
   tight = false,
   label = "CAMERA FEED",
   vignette = true,
+  scanning = false,
+  scanDelay = 0,
 }: {
   children?: ReactNode;
   style?: CSSProperties;
@@ -15,11 +17,14 @@ export function CameraFeed({
   tight?: boolean;
   label?: string | null;
   vignette?: boolean;
+  scanning?: boolean;
+  scanDelay?: number;
 }) {
   return (
     <div className={`${styles.feed} ${tight ? styles.feedTight : ""} ${className ?? ""}`} style={style}>
       {vignette && <div className={styles.vignette} />}
       {label && <div className={styles.centerLabel}>{label}</div>}
+      {scanning && <div className={styles.scanline} style={scanDelay ? { animationDelay: `-${scanDelay}ms` } : undefined} />}
       {children}
     </div>
   );

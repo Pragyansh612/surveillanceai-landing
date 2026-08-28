@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/Reveal";
 import { CHAIN, META, TRAIL } from "@/lib/data";
 import styles from "./ActSection.module.css";
 
@@ -5,7 +6,7 @@ export function ActSection() {
   return (
     <section id="act" className={styles.section}>
       <div className="wrap">
-        <div className={styles.intro}>
+        <Reveal className={styles.intro}>
           <div>
             <div className="kickerDark" style={{ marginBottom: 24 }}>
               04 — ACT
@@ -21,11 +22,11 @@ export function ActSection() {
             an AI verification pass, an incident with an owner, and a status that has to
             change before it closes.
           </p>
-        </div>
+        </Reveal>
 
         <div className={styles.chain}>
-          {CHAIN.map((c) => (
-            <div key={c.t} className={styles.chainCell}>
+          {CHAIN.map((c, i) => (
+            <Reveal key={c.t} delay={i * 60} className={styles.chainCell}>
               <div className={styles.chainTime}>{c.t}</div>
               <div
                 className={styles.chainDot}
@@ -33,7 +34,7 @@ export function ActSection() {
               />
               <div className={styles.chainTitle}>{c.title}</div>
               <div className={styles.chainSub}>{c.sub}</div>
-            </div>
+            </Reveal>
           ))}
         </div>
 

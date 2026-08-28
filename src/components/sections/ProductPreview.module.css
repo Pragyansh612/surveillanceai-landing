@@ -1,0 +1,110 @@
+.outer {
+  padding: 0 16px;
+  margin: 48px 0 0;
+}
+
+@media (min-width: 768px) {
+  .outer {
+    padding: 0 24px;
+    margin: 64px 0 0;
+  }
+}
+
+.panel {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  border: 1px solid var(--border-light);
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 21 / 6;
+}
+
+@media (max-width: 700px) {
+  .stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.stageTop {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted-dark-2);
+  letter-spacing: 0.06em;
+  z-index: 2;
+}
+
+.tagRow {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  right: 16px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  z-index: 2;
+}
+
+.tag {
+  padding: 5px 9px;
+  color: var(--muted-dark-1);
+  background: rgba(16, 17, 18, 0.6);
+  border: 1px solid var(--border-dark);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.tagActive {
+  color: var(--ink);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  min-height: 52px;
+}
+
+.readoutDot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+}
+
+.readoutLine {
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

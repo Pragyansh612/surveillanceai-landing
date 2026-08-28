@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Reveal } from "@/components/ui/Reveal";
 import { MORE_ENVIRONMENTS, OPERATIONS } from "@/lib/data";
 import styles from "./OperationsSection.module.css";
 
@@ -5,7 +7,7 @@ export function OperationsSection() {
   return (
     <section className={styles.section}>
       <div className="wrap">
-        <div className={styles.intro}>
+        <Reveal className={styles.intro}>
           <div>
             <div className="kicker" style={{ marginBottom: 24 }}>
               06 — ONE SYSTEM
@@ -16,11 +18,11 @@ export function OperationsSection() {
             The same detection, rules and incident model, deployed across every kind of
             site at once. What changes is the question you ask it.
           </p>
-        </div>
+        </Reveal>
 
         <div className={styles.grid}>
-          {OPERATIONS.map((op) => (
-            <div key={op.key} className={styles.card}>
+          {OPERATIONS.map((op, i) => (
+            <Reveal key={op.key} delay={(i % 2) * 90} className={styles.card}>
               <div className={styles.preview}>
                 <div className={styles.previewTop}>
                   <span>{op.cam}</span>
@@ -51,11 +53,11 @@ export function OperationsSection() {
                   ))}
                 </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className={styles.more}>
+        <Reveal className={styles.more}>
           <div className={styles.moreLabel}>THE SAME ENGINE ALSO GENERALIZES TO</div>
           <div className={styles.moreTags}>
             {MORE_ENVIRONMENTS.map((e) => (
@@ -64,7 +66,10 @@ export function OperationsSection() {
               </span>
             ))}
           </div>
-        </div>
+          <Link href="/solutions" className={styles.moreLink}>
+            See every environment on the Solutions page →
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

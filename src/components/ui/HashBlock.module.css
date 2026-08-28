@@ -1,0 +1,20 @@
+.block {
+  border: 1px solid var(--border-dark);
+  padding: 20px 22px;
+  font-family: var(--font-mono);
+}
+
+.label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted-dark-1);
+  margin-bottom: 12px;
+}
+
+.value {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted-dark-2);
+  letter-spacing: 0.03em;
+  word-break: break-all;
+}

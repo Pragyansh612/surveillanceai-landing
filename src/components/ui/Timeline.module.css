@@ -1,0 +1,102 @@
+.list {
+  max-width: 720px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+}
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dot {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark-2);
+  background: var(--dark-2);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.dotActive {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--ink);
+  animation: tagPulse 1.6s ease-in-out infinite;
+}
+
+.dotDone {
+  border-color: var(--orange);
+  color: var(--text-dark-1);
+}
+
+.line {
+  position: relative;
+  width: 1px;
+  flex: 1;
+  background: var(--border-dark);
+  margin: 6px 0;
+  min-height: 24px;
+  overflow: hidden;
+}
+
+.lineFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--orange);
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.body {
+  padding-bottom: 34px;
+  transition: opacity 0.3s ease;
+}
+
+.bodyActive .title {
+  color: var(--orange);
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+  padding-top: 4px;
+  transition: color 0.3s ease;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-dark-2);
+  max-width: 52ch;
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes tagPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

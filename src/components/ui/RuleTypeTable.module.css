@@ -1,0 +1,32 @@
+.table {
+  border-top: 1px solid var(--border-light);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+@media (min-width: 700px) {
+  .row {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.type {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.catches {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-light-2);
+}

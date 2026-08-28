@@ -1,0 +1,127 @@
+.outer {
+  padding: 0 16px;
+  margin: 48px 0 0;
+}
+
+@media (min-width: 768px) {
+  .outer {
+    padding: 0 24px;
+    margin: 64px 0 0;
+  }
+}
+
+.panel {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  border: 1px solid var(--border-light);
+  padding: 20px 22px 26px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted-light);
+  letter-spacing: 0.06em;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 84px;
+}
+
+.nodeWrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.node {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-light);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-light);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.nodeDone {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.nodeActive {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+  animation: ringGlow 1.2s ease-out infinite;
+}
+
+.connector {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+  margin: 0 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.connectorFill {
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.label {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--muted-light);
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.labelActive {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes ringGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 92, 26, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 92, 26, 0);
+  }
+}

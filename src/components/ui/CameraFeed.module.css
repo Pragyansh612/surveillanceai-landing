@@ -26,3 +26,33 @@
   pointer-events: none;
   white-space: nowrap;
 }
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 92, 26, 0.09), transparent);
+  animation: scanSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes scanSweep {
+  0% {
+    top: -30%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}

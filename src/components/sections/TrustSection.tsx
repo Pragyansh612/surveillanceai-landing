@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Reveal } from "@/components/ui/Reveal";
 import { ARCH, CONTROLS } from "@/lib/data";
 import styles from "./TrustSection.module.css";
 
@@ -5,14 +7,16 @@ export function TrustSection() {
   return (
     <section id="trust" className={styles.section}>
       <div className="wrap">
-        <div className="kicker" style={{ marginBottom: 44 }}>
-          05 — TRUST
-        </div>
-        <h2 className={styles.h2}>Your cameras stay where your cameras are.</h2>
+        <Reveal>
+          <div className="kicker" style={{ marginBottom: 44 }}>
+            05 — TRUST
+          </div>
+          <h2 className={styles.h2}>Your cameras stay where your cameras are.</h2>
+        </Reveal>
 
         <div className={styles.archGrid}>
-          {ARCH.map((a) => (
-            <div key={a.step} className={styles.archCell}>
+          {ARCH.map((a, i) => (
+            <Reveal key={a.step} delay={i * 80} className={styles.archCell}>
               <div className={styles.archStep}>{a.step}</div>
               <div className={styles.archTitle}>{a.title}</div>
               <div className={styles.archDesc}>{a.desc}</div>
@@ -23,12 +27,12 @@ export function TrustSection() {
                   </span>
                 ))}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
         <div className={styles.bottom}>
-          <div>
+          <Reveal>
             <div className={styles.bottomTitle}>Nothing leaves the building by default.</div>
             <p className={styles.bottomDesc}>
               Inference runs locally. Outbound connections are opt-in, per integration. The
@@ -40,13 +44,25 @@ export function TrustSection() {
               <br />
               NO THIRD-PARTY AUDIT CLAIMED
             </div>
-          </div>
+            <Link
+              href="/security"
+              style={{
+                display: "inline-block",
+                marginTop: 18,
+                fontSize: 13.5,
+                fontWeight: 500,
+                color: "var(--orange)",
+              }}
+            >
+              Read the full security & compliance breakdown →
+            </Link>
+          </Reveal>
           <div className={styles.controlsGrid}>
-            {CONTROLS.map((c) => (
-              <div key={c.k} className={styles.controlCell}>
+            {CONTROLS.map((c, i) => (
+              <Reveal key={c.k} delay={i * 50} className={styles.controlCell}>
                 <div className={styles.controlK}>{c.k}</div>
                 <div className={styles.controlV}>{c.v}</div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

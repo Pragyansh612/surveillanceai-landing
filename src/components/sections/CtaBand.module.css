@@ -1,0 +1,75 @@
+.section {
+  background: var(--ink);
+  color: var(--text-dark-1);
+  padding: 88px 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 120px 0;
+  }
+}
+
+.h2 {
+  margin: 0;
+  font-size: clamp(30px, 5.6vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 22ch;
+}
+
+.h2Sub {
+  color: var(--muted-dark-2);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 36px 0 0;
+}
+
+.ctaPrimary {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--orange);
+  padding: 15px 26px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.ctaPrimary:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.ctaSecondary {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dark-1);
+  border: 1px solid var(--text-light-2);
+  padding: 15px 26px;
+  transition: border-color 0.15s ease;
+}
+
+.ctaSecondary:hover {
+  border-color: var(--text-dark-1);
+}
+
+.fineprint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark-1);
+  letter-spacing: 0.06em;
+  margin-left: 4px;
+}
+
+@media (min-width: 640px) {
+  .fineprint {
+    margin-left: 10px;
+  }
+}

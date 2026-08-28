@@ -131,6 +131,10 @@
   font-weight: 500;
 }
 
+.tileBoxLabelHot {
+  animation: tagPulse 1.1s ease-in-out infinite;
+}
+
 .tileZone {
   position: absolute;
   left: 8%;
@@ -196,5 +200,18 @@
 @media (min-width: 768px) {
   .spacer {
     height: 120px;
+  }
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes tagPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
   }
 }

@@ -1,0 +1,133 @@
+.outer {
+  padding: 0 16px;
+  margin: 48px 0 0;
+}
+
+@media (min-width: 768px) {
+  .outer {
+    padding: 0 24px;
+    margin: 64px 0 0;
+  }
+}
+
+.panel {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  border: 1px solid var(--border-light);
+  background: var(--ink);
+  color: var(--text-dark-2);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-dark);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted-dark-2);
+  flex-wrap: wrap;
+}
+
+.readyTag {
+  color: var(--muted-dark-1);
+  transition: color 0.3s ease;
+}
+
+.readyTagOn {
+  color: var(--orange);
+  animation: tagPulse 1.2s ease-in-out infinite;
+}
+
+.checks {
+  padding: 6px 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 130px) 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.mark {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--muted-dark-1);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.markDone {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.markActive {
+  border-color: var(--orange);
+  animation: dotBlink 0.7s ease-in-out infinite;
+}
+
+.label {
+  color: var(--muted-dark-2);
+  transition: color 0.2s ease;
+}
+
+.labelDone {
+  color: var(--text-dark-1);
+}
+
+.detail {
+  color: var(--muted-dark-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 20px 1fr;
+  }
+  .detail {
+    display: none;
+  }
+}
+
+/* CSS Modules locally scope @keyframes names (and the `animation` shorthand's
+   name reference along with them), so a keyframe defined only in globals.css
+   never actually matches here — redeclare it locally so the animation runs. */
+@keyframes tagPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes dotBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}

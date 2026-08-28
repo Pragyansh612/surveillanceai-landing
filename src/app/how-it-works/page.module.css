@@ -1,0 +1,57 @@
+.tierCard {
+  border: 1px solid var(--border-light);
+  background: #fff;
+  padding: 28px 26px;
+}
+
+.tierList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tierRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.tierK {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted-light);
+}
+
+.tierV {
+  font-weight: 500;
+}
+
+.tierFooter {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+}
+
+.tierLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--orange);
+}
+
+.maturity {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted-light);
+  letter-spacing: 0.03em;
+  border-left: 2px solid var(--border-light);
+  padding-left: 16px;
+}
+
+.wrap {
+  display: grid;
+  gap: 36px;
+  max-width: 560px;
+}

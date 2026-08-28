@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CameraFeed } from "@/components/ui/CameraFeed";
 import { LiveDot } from "@/components/ui/LiveDot";
-import { BOX_LEFT_STEPS, HERO_LOG_SOURCE, STRIP_CAMS } from "@/lib/data";
+import { BOX_LEFT_STEPS, HERO_LOG_SOURCE, HERO_PHASES, STRIP_CAMS } from "@/lib/data";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -69,7 +69,18 @@ export function Hero() {
             </div>
           </div>
 
-          <CameraFeed className={styles.feedStage}>
+          <div className={styles.phaseBar}>
+            {HERO_PHASES.map((p, i) => (
+              <div key={p} className={styles.phaseSeg}>
+                <span
+                  className={`${styles.phaseDot} ${i <= step ? styles.phaseDotOn : ""} ${i === step ? styles.phaseDotActive : ""}`}
+                />
+                <span className={`${styles.phaseLabel} ${i === step ? styles.phaseLabelActive : ""}`}>{p}</span>
+              </div>
+            ))}
+          </div>
+
+          <CameraFeed className={styles.feedStage} scanning>
             <div className={styles.zoneBox}>
               <div className={styles.zoneLabel}>RESTRICTED-02</div>
             </div>
@@ -80,11 +91,14 @@ export function Hero() {
                 style={{
                   left: BOX_LEFT_STEPS[step],
                   borderColor: hot ? "var(--orange)" : "var(--border-light)",
+                  animation: hot
+                    ? "fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both, ringGlow 1.4s ease-out infinite"
+                    : undefined,
                 }}
               >
                 <div className={styles.subjectTag}>
                   <span
-                    className={styles.subjectTagMain}
+                    className={`${styles.subjectTagMain} ${hot ? styles.subjectTagHot : ""}`}
                     style={{ background: hot ? "var(--orange)" : "var(--border-light)" }}
                   >
                     PERSON · TRACK 014
